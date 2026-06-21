@@ -31,6 +31,7 @@ namespace OpenUtau.Classic {
         public const string kCharYaml = "character.yaml";
         public const string kEnuconfigYaml = "enuconfig.yaml";
         public const string kDsconfigYaml = "dsconfig.yaml";
+        public const string kRvcconfigYaml = "rvc.yaml";
         public const string kConfigYaml = "config.yaml";
         public const string kOtoIni = "oto.ini";
 
@@ -96,7 +97,13 @@ namespace OpenUtau.Classic {
                 // Legacy detection code. Do not add more here.
                 var enuconfigFile = Path.Combine(dir, kEnuconfigYaml);
                 var dsconfigFile = Path.Combine(dir, kDsconfigYaml);
-                if (File.Exists(enuconfigFile)) {
+                var rvcconfigFile = Path.Combine(dir, kRvcconfigYaml);
+                // RVC v2 voicebanks are packed DiffSinger-style banks that additionally
+                // ship an rvc.yaml describing the NSF-HiFiGAN generator and (optional)
+                // retrieval index. Detect it before DiffSinger so the RVC renderer wins.
+                if (File.Exists(rvcconfigFile)) {
+                    voicebank.SingerType = USingerType.Rvc;
+                } else if (File.Exists(enuconfigFile)) {
                     voicebank.SingerType = USingerType.Enunu;
                 } else if (File.Exists(dsconfigFile)) {
                     voicebank.SingerType = USingerType.DiffSinger;

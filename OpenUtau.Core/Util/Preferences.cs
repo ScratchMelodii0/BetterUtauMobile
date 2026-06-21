@@ -148,6 +148,25 @@ namespace OpenUtau.Core.Util {
             public int DiffSingerStepsPitch = 1; // 移动端默认1步
             public bool DiffSingerTensorCache = true;
             public bool DiffSingerLangCodeHide = false;
+            // ---- RVC v2 voicebank settings ----
+            // Retrieval index blend rate (0 = ignore index/use raw HuBERT features,
+            // 1 = fully use nearest-neighbour retrieved features). Higher = closer to
+            // the training timbre but can over-smooth. Matches the RVC GUI default.
+            public double RvcIndexRate = 0.5;
+            // Protect voiceless consonants/breaths from over-conversion. Range 0..0.5,
+            // following the RVC convention: lower = stronger protection, 0.5 = disabled.
+            // Reduces artifacts on plosives/fricatives.
+            public double RvcProtect = 0.33;
+            // Pitch shift applied to the RVC stage, in semitones (e.g. +12 for
+            // male->female). Applied on top of the score pitch.
+            public int RvcPitchShift = 0;
+            // f0 estimation method for the conversion stage. "score" reuses the
+            // project pitch curve (fastest, no extra model). Other values reserved
+            // for on-device estimators (rmvpe/harvest) - see RvcRenderer TODO.
+            public string RvcF0Method = "score";
+            // Low-memory mode: free the RVC ONNX sessions after each phrase render.
+            // Slower but avoids OOM on low-end Android devices.
+            public bool RvcLowMemoryMode = false;
             public bool SkipRenderingMutedTracks = false;
             public string Language = string.Empty;
             public string? SortingOrder = null;

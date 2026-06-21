@@ -57,6 +57,22 @@ namespace OpenUtauMobile.ViewModels
         /// </summary>
         [Reactive] public int DiffSingerStepsPitch { get; set; } = Preferences.Default.DiffSingerStepsPitch;
         /// <summary>
+        /// RVC 检索特征混合比例 (0-1)
+        /// </summary>
+        [Reactive] public double RvcIndexRate { get; set; } = Preferences.Default.RvcIndexRate;
+        /// <summary>
+        /// RVC 清辅音保护 (0-0.5, 越小保护越强, 0.5 关闭)
+        /// </summary>
+        [Reactive] public double RvcProtect { get; set; } = Preferences.Default.RvcProtect;
+        /// <summary>
+        /// RVC 变调 (半音)
+        /// </summary>
+        [Reactive] public int RvcPitchShift { get; set; } = Preferences.Default.RvcPitchShift;
+        /// <summary>
+        /// RVC 低内存模式: 每个乐句渲染后释放模型
+        /// </summary>
+        [Reactive] public bool RvcLowMemoryMode { get; set; } = Preferences.Default.RvcLowMemoryMode;
+        /// <summary>
         /// 额外歌手目录
         /// </summary>
         [Reactive] public string AdditionalSingerPath { get; set; } = Preferences.Default.AdditionalSingerPath;
@@ -105,6 +121,10 @@ namespace OpenUtauMobile.ViewModels
             Preferences.Default.DiffSingerSteps = DiffSingerSteps;
             Preferences.Default.DiffSingerStepsVariance = DiffSingerStepsVariance;
             Preferences.Default.DiffSingerStepsPitch = DiffSingerStepsPitch;
+            Preferences.Default.RvcIndexRate = RvcIndexRate;
+            Preferences.Default.RvcProtect = RvcProtect;
+            Preferences.Default.RvcPitchShift = RvcPitchShift;
+            Preferences.Default.RvcLowMemoryMode = RvcLowMemoryMode;
             Preferences.Default.AdditionalSingerPath = AdditionalSingerPath;
             Preferences.Default.InstallToAdditionalSingersPath = InstallToAdditionalSingersPath;
             Preferences.Save();
