@@ -26,6 +26,8 @@ namespace OpenUtauMobile.ViewModels.Converters
                         return Color.FromArgb("#90A4AE");
                     case USingerType.DiffSinger:
                         return Color.FromArgb("#F06292");
+                    case USingerType.Rvc:
+                        return Color.FromArgb("#7E57C2");
                     default:
                         return Color.FromArgb("#E0E0E0");
                 }

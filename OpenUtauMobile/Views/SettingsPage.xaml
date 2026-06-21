@@ -170,6 +170,54 @@
                         </FlexLayout>
                         <BoxView Grid.Row="1" Margin="10,0,10,0" Color="{DynamicResource ItemDivider}"/>
                     </Grid>
+                    <!-- RVC v2 voicebank settings -->
+                    <Grid RowDefinitions="Auto,.5">
+                        <FlexLayout Wrap="Wrap">
+                            <HorizontalStackLayout Margin="5">
+                                <Label Text="RVC Index rate" Margin="20,0"/>
+                                <Label Text="?" ToolTipProperties.Text="Blend rate of the retrieval index (0 = raw HuBERT features, 1 = fully retrieved timbre)." />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Margin="5">
+                                <Label Text="{Binding RvcIndexRate, StringFormat='{0:F2}'}" />
+                                <Slider WidthRequest="200" Value="{Binding RvcIndexRate}" Minimum="0" Maximum="1"/>
+                            </HorizontalStackLayout>
+                        </FlexLayout>
+                        <BoxView Grid.Row="1" Margin="10,0,10,0" Color="{DynamicResource ItemDivider}"/>
+                    </Grid>
+                    <Grid RowDefinitions="Auto,.5">
+                        <FlexLayout Wrap="Wrap">
+                            <HorizontalStackLayout Margin="5">
+                                <Label Text="RVC Protect" Margin="20,0"/>
+                                <Label Text="?" ToolTipProperties.Text="Protect voiceless consonants/breaths (0-0.5, lower = stronger protection, 0.5 = off)." />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Margin="5">
+                                <Label Text="{Binding RvcProtect, StringFormat='{0:F2}'}" />
+                                <Slider WidthRequest="200" Value="{Binding RvcProtect}" Minimum="0" Maximum="0.5"/>
+                            </HorizontalStackLayout>
+                        </FlexLayout>
+                        <BoxView Grid.Row="1" Margin="10,0,10,0" Color="{DynamicResource ItemDivider}"/>
+                    </Grid>
+                    <Grid RowDefinitions="Auto,.5">
+                        <FlexLayout Wrap="Wrap">
+                            <HorizontalStackLayout Margin="5">
+                                <Label Text="RVC Pitch shift (semitones)" Margin="20,0"/>
+                                <Label Text="?" ToolTipProperties.Text="Global pitch shift applied by the RVC stage, e.g. +12 for male to female." />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Margin="5">
+                                <Label Text="{Binding RvcPitchShift}" />
+                                <Slider WidthRequest="200" Value="{Binding RvcPitchShift}" Minimum="-12" Maximum="12"/>
+                            </HorizontalStackLayout>
+                        </FlexLayout>
+                        <BoxView Grid.Row="1" Margin="10,0,10,0" Color="{DynamicResource ItemDivider}"/>
+                    </Grid>
+                    <Grid RowDefinitions="50,.5">
+                        <Grid ColumnDefinitions="Auto, 50, *, 50">
+                            <Label Text="RVC low-memory mode" Margin="20,0,20,0"/>
+                            <Label Grid.Column="1" Text="?" ToolTipProperties.Text="Free RVC models after each phrase. Slower but avoids out-of-memory on low-end devices." />
+                            <Switch Grid.Column="3" VerticalOptions="Center" IsToggled="{Binding RvcLowMemoryMode}"/>
+                        </Grid>
+                        <BoxView Grid.Row="1" Margin="10,0,10,0" Color="{DynamicResource ItemDivider}"/>
+                    </Grid>
                 </VerticalStackLayout>
             </ScrollView>
         </Grid>
